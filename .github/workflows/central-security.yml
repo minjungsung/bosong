@@ -1,0 +1,17 @@
+name: Security Scanning
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 2 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: security-scanning-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  scan:
+    uses: minjungsung/.github/.github/workflows/secret-scanning.yml@357d0c5769fbab8f00abb9b2db752a079cfc9e7b
+    with:
+      policy-ref: 357d0c5769fbab8f00abb9b2db752a079cfc9e7b
